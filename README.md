@@ -9,8 +9,27 @@ Publica imágenes en tu perfil de CivitAI desde una pestaña de Forge Neo.
 4. Pégala en Settings → CivitAI Publisher y pulsa **Apply settings**.
 
 ## Uso
-Abre la pestaña **CivitAI Publisher**, pulsa **Probar conexión**, carga las imágenes,
-selecciónalas (máximo 20) y pulsa **Enviar a CivitAI**. Por defecto queda como borrador.
+Abre la pestaña **CivitAI Publisher**, carga las imágenes, selecciónalas (máximo 20) y pulsa
+**Enviar a CivitAI**. Por defecto queda como borrador.
+
+Arriba se muestra la cuenta conectada: avatar, nombre, plan, estado y los totales de modelos,
+descargas y me gusta de tus modelos públicos. **Actualizar perfil** vuelve a consultarlo (úsalo
+después de cambiar la API Key). Un "—" significa que ese dato no se pudo obtener.
+
+Tras un envío correcto se vacían las imágenes, el título, la descripción, las etiquetas, el ID de
+versión y "Publicar ya". "Ocultar el prompt" se conserva. Si el envío falla no se borra nada.
+
+## Idioma / Language
+La interfaz está en español e inglés. Elígelo en Settings → CivitAI Publisher, pulsa
+**Apply settings** y después **Reload UI**. *The interface is available in Spanish and English:
+pick one in Settings → CivitAI Publisher, click **Apply settings**, then **Reload UI**.*
+
+Con **Auto** se usa la opción *Localization* de Forge y, si está en "None", el idioma del
+sistema donde corre Forge (no el del navegador). Si no hay traducción, se usa inglés.
+
+Para añadir un idioma, copia `locales/en.json` como `locales/<código>.json` (por ejemplo
+`fr.json`), cambia `_name` y traduce los valores sin tocar las claves ni lo que va entre
+`{llaves}`. Reinicia Forge.
 
 ## Desde otras pantallas
 - **Galería de txt2img, img2img y Extras:** botón 📤 junto a los demás.

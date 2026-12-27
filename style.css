@@ -1,1 +1,119 @@
+/* Usa las variables del tema de Gradio: sirve en modo claro y oscuro. */
 .civitai-pub-hidden { display: none !important; }
+#civitai_pub_root .form:not(:has(> :not(.civitai-pub-hidden))) { display: none; }
+
+#civitai_pub_root {
+    --cp-accent: #228be6;
+    --cp-accent-2: #7048e8;
+    max-width: 1500px;
+    margin: 0 auto;
+    gap: 16px;
+}
+
+#civitai_pub_header { align-items: center; }
+
+.cp-profile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border: 1px solid var(--border-color-primary);
+    border-radius: 16px;
+    background:
+        linear-gradient(120deg, rgba(34, 139, 230, .14), rgba(112, 72, 232, .10)),
+        var(--block-background-fill);
+}
+.cp-avatar {
+    position: relative;
+    flex: none;
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--cp-accent), var(--cp-accent-2));
+}
+.cp-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cp-who { flex: 1; min-width: 200px; }
+.cp-name { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; }
+.cp-who a { color: var(--cp-accent); margin-right: 12px; }
+.cp-id { color: var(--body-text-color-subdued); font-size: 12px; }
+.cp-badge {
+    padding: 2px 10px;
+    border: 1px solid var(--border-color-primary);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.cp-badge.cp-tier { border-color: #f59f00; color: #f59f00; }
+.cp-badge.cp-ok { border-color: #2f9e44; color: #2f9e44; }
+.cp-badge.cp-bad { border-color: #e03131; color: #e03131; }
+.cp-warning { margin-top: 6px; color: #e8590c; font-weight: 600; }
+.cp-stats { display: flex; gap: 10px; }
+.cp-stat {
+    min-width: 92px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    text-align: center;
+    background: var(--background-fill-primary);
+}
+.cp-stat b { display: block; font-size: 20px; }
+.cp-stat span { color: var(--body-text-color-subdued); font-size: 12px; }
+.cp-error { border-color: #e03131; }
+
+#civitai_pub_root .cp-card {
+    padding: 18px;
+    gap: 12px;
+    border: 1px solid var(--border-color-primary);
+    border-radius: 16px;
+    background: var(--background-fill-secondary);
+}
+.cp-step { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; }
+.cp-step i {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-style: normal;
+    color: #fff;
+    background: linear-gradient(135deg, var(--cp-accent), var(--cp-accent-2));
+}
+
+.cp-selection { color: var(--body-text-color-subdued); }
+.cp-selection > b { color: var(--body-text-color); }
+.cp-selection ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: cp; }
+.cp-selection li {
+    counter-increment: cp;
+    margin: 0 !important;
+    max-width: 100%;
+    padding: 2px 10px;
+    border-radius: 999px;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    color: var(--body-text-color);
+    background: var(--background-fill-primary);
+}
+.cp-selection li::before { content: counter(cp) ". "; font-weight: 700; }
+.cp-selection li.cp-nodata { outline: 1px dashed #f59f00; }
+.cp-selection.cp-over > b { color: #e03131; }
+
+#civitai_pub_gallery .thumbnail-item { border-radius: 10px; }
+#civitai_pub_files { min-height: 120px; }
+
+#civitai_pub_send {
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(90deg, var(--cp-accent), var(--cp-accent-2));
+}
+#civitai_pub_send:hover:not(:disabled) { filter: brightness(1.1); }
+#civitai_pub_send:disabled { opacity: .6; }
+#civitai_pub_status { min-height: 24px; }
